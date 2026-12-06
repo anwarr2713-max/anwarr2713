@@ -1,0 +1,13 @@
+{
+  "name": "مجلس البلوت",
+  "short_name": "مجلس البلوت",
+  "description": "تطبيق مجلس البلوت",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1a1a1a",
+  "lang": "ar",
+  "dir": "rtl"
+}
