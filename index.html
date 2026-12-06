@@ -387,5 +387,14 @@ $('ov').innerHTML='<div class="box"><h2>أهلاً في مجلس البلوت</h
 $('mt').onclick=()=>{MUTE=!MUTE;$('mt').textContent=MUTE?'🔇':'🔊';if(window.speechSynthesis)speechSynthesis.cancel()};$('go').onclick=()=>{readMe();setPlayers();$('ov').innerHTML='';newRound()};$('mk').onclick=()=>{readMe();window.ROLE='host';mkRoom()};$('jn').onclick=()=>{readMe();window.ROLE='client';joinRoom()};buildPick();$('mt1').onclick=()=>setMode('t');$('mt2').onclick=()=>setMode('n');
 if(STANDALONE&&typeof Peer==='undefined'){$('mk').style.display='none';$('jn').style.display='none';$('md').insertAdjacentHTML('afterend','<p style="font-size:12px;color:var(--mut)">ملاحظة: اللعب مع الأصدقاء يعمل فقط في الرابط المنشور على claude.ai لأنه يحتاج خادماً. هذا الملف المحلي للعب مع البوتات.</p>')}
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Service Worker registered"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
 </body>
 </html>
