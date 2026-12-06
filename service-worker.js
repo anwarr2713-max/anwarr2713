@@ -5,7 +5,22 @@ const FILES_TO_CACHE = [
   "./index.html",
   "./manifest.json",
   "./images.png",
-  "./back card.jpg"
+  "./back card.jpg","./avatar1.png",
+"./avatar2.png",
+"./avatar3.png",
+"./avatar4.png",
+"./avatar5.png",
+"./avatar6.png",
+"./avatar7.png",
+"./avatar8.png",
+"./avatar9.png",
+"./avatar10.png",
+"./avatar11.png",
+"./avatar12.png",
+"./avatar13.png",
+"./avatar14.png",
+"./avatar15.png",
+"./avatar16.png"
 ];
 
 self.addEventListener("install", event => {
