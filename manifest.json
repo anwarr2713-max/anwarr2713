@@ -10,4 +10,7 @@
   "theme_color": "#1a1a1a",
   "lang": "ar",
   "dir": "rtl"
+  "src":  "./images.png",
+  "sizes": "225x225",
+  "type": "image/png" 
 }
