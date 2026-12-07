@@ -19,8 +19,28 @@ button{font-family:inherit}
 h1{position:absolute;top:2px;left:4px;margin:0;font:700 19px 'Reem Kufi',Tahoma,sans-serif;direction:rtl}
 #sc{position:absolute;top:0;right:0;background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:3px 10px;font-size:12px;text-align:center;line-height:1.35;direction:rtl}#sc b{font-size:16px}
 .seat{position:relative;text-align:center;font-size:11px;direction:rtl}
-.av{width:35px;height:35px;border-radius:50%;background:var(--panel);border:2px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
-.seat.on .av{box-shadow:0 0 0 3px var(--gold)}
+.av{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:var(--panel);
+  border:2px solid var(--gold);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  overflow:hidden;
+}
+.av img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+}
+.seat.on .av{
+  box-shadow:0 0 0 3px var(--gold);
+}
 .tg{display:inline-block;border-radius:9px;padding:0 6px;font-size:10px;font-weight:700;margin:0 2px;background:var(--gold);color:#2a2118}.tg.d{background:#2f9a6b;color:#fff}.tg.bd{background:var(--red);color:#fff;font-size:11px;border-radius:50%;padding:2px 7px}
 .bks{display:flex;justify-content:center;min-height:34px;direction:ltr;margin-top:2px}.bks.v{flex-direction:column;align-items:center}
 .bk{width:22px;height:32px;border-radius:4px;background:url(/_blob/569d8e5cbd78d9ee9284dec9aa22e463) center/100% 100% no-repeat,url(cardback.jpg) center/100% 100% no-repeat,repeating-linear-gradient(45deg,#a8281f 0 4px,#f3ead6 4px 5px);box-shadow:0 1px 3px rgba(0,0,0,.5);flex:0 0 auto}
@@ -69,7 +89,7 @@ const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms))
 const SU=['♠','♥','♦','♣'],RR=['7','8','9','10','J','Q','K','A'];
 const OT=['7','8','9','J','Q','K','10','A'],OH=['7','8','Q','K','10','A','9','J'];
 const PT={A:11,10:10,K:4,Q:3,J:2,9:0,8:0,7:0},PH={J:20,9:14,A:11,10:10,K:4,Q:3,8:0,7:0};
-const NM=['أنت','الخصم الأيمن','كلود شريكك','الخصم الأيسر'],AV=['🧑','🦅','🤖','🐪'];
+const NM=['أنت','الخصم الأيمن','كلود شريكك','الخصم الأيسر'],AV=['avatar1.png','avatar2.png','avatar3.png','avatar4.png'];
 let G,TOT=[0,0],DL=3,RES=null;
 const red=s=>s=='♥'||s=='♦',nm=c=>c.r+c.s;
 const rk=c=>(G.t&&c.s==G.t?OH:OT).indexOf(c.r),pt=c=>(G.t&&c.s==G.t?PH:PT)[c.r];
@@ -105,8 +125,8 @@ function ai(p){
  return[low(L),'خاسر هذه اللفة فرمى أضعف ورقة عنده']}
 function seatHTML(p){
  const tg=(G.first==p?'<span class="tg">الأول</span>':'')+(G.dealer==p?'<span class="tg d">الموزع</span>':'')+(G.bd[p]?'<span class="tg bd">'+G.bd[p].replace('حكم ','')+'</span>':'');
- return '<div class="av">'+AV[p]+'</div><div>'+NM[p]+'</div><div>'+tg+'</div>'+(G.cur===p&&G.tm?'<span class="tmr">'+G.tm+'</span>':'')}
-function render(){
+ return '<div class="av"><img src="./'+AV[p]+'" alt=""></div><div>'+NM[p]+'</div><div>'+tg+'</div>'+(G.cur===p&&G.tm?'<span class="tmr">'+G.tm+'</span>':'')
+}
  $('sc').innerHTML='لنا <b>'+TOT[0]+'</b> : لهم <b>'+TOT[1]+'</b><br>الجولة '+G.pt[0]+' - '+G.pt[1]+(G.m?' · '+(G.m=='hokm'?'حكم '+G.t:G.m=='sun'?'صن':'أشكل'):'');
  [0,1,2,3].forEach(p=>{const s=$('s'+p);s.className='seat q'+p+(G.cur===p?' on':'');
   s.innerHTML=seatHTML(p)+(p?'<div class="bks v"></div>':'');
@@ -195,7 +215,7 @@ function show(d){
 async function mkRoom(){const room=await claude.use('room');
  if(!room){$('ov').querySelector('.box').insertAdjacentHTML('beforeend','<p>الغرف غير متاحة هنا. افتح الرابط المنشور على claude.ai.</p>');return}
  const code=String(1000+Math.floor(Math.random()*9000));NET.g=await room.join('baloot'+code);NET.role='host';
- NET.g.on('hi',()=>{if(NET.on)return;NET.on=true;NM[2]='صديقك';AV[2]='👥';$('ov').innerHTML='';newRound()});
+ NET.g.on('hi',()=>{if(NET.on)return;NET.on=true;NM[2]='صديقك';AV[2]='avatar2.png';$('ov').innerHTML='';newRound()});
  NET.g.on('act',m=>{const d=m.data||{};if(!NET.res||G.ask!=d.k)return;let v;if(d.k=='card'){v=(G.h[2]||[]).find(c=>c.r==d.c.r&&c.s==d.c.s);if(!v||!legal(G.h[2],G.tr,2).includes(v))return}else v=d.b||null;const r=NET.res;NET.res=null;G.ask=null;r(v)});
  setInterval(net,4000);
  $('ov').innerHTML='<div class="box"><h2>الغرفة '+code+'</h2><p>أرسل لصديقك رابط الموقع <b>والكود</b>، وتأكد أن مشاركتك له بصلاحية «يتفاعل». سيلعب مكان كلود شريكاً لك. بانتظار انضمامه...</p></div>'}
@@ -206,9 +226,28 @@ async function joinGo(code){const room=await claude.use('room');
  NET.g=await room.join('baloot'+code);NET.role='client';NET.on=true;NET.g.on('st',m=>show(m.data));
  $('ov').innerHTML='<div class="box"><h2>تم الانضمام</h2><p>بانتظار المضيف ليبدأ...</p></div>';await NET.g.emit('hi',{}).catch(()=>{$('ov').innerHTML='<div class="box"><h2>لا يمكنك اللعب</h2><p>اطلب من صاحب الموقع أن يشاركه معك بصلاحية «يتفاعل».</p></div>'})}
 function myCard(){return new Promise(res=>{G.wait=res;render()})}
-const EMO=['👧','👦','👨','👩','🧑','🧒','🧕','👩‍🦰','👨‍🦰','👩‍🦱','👨‍🦱','🫅','🤵‍♂️','🤵‍♀️'],BN=['Sami','Omar','Layla','Nora','Khalid','Rami','Huda','Tariq','Mina','Zaid','Sara','Adam'];
-let ME={name:'Player',emo:'🧑'};
-function buildPick(){const e=$('em');if(!e)return;EMO.forEach(x=>{const b=el('button','',x);b.style.cssText='font-size:24px;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer';b.onclick=()=>{ME.emo=x;[...e.children].forEach(c=>c.style.borderColor='transparent');b.style.borderColor='#d9a23a'};e.appendChild(b)});e.children[4].click()}
+const EMO=Array.from({length:16},(_,i)=>avatar${i+1}.png),BN=['Sami','Omar','Layla','Nora','Khalid','Rami','Huda','Tariq','Mina','Zaid','Sara','Adam'];
+let ME={name:'Player',emo:'avatar1.png'};
+function buildPick(){
+  const e=$('em');
+  if(!e)return;
+  e.innerHTML='';
+  EMO.forEach(x=>{
+    const b=el('button','');
+    const img=document.createElement('img');
+    img.src='./'+x;
+    img.style.cssText='width:48px;height:48px;object-fit:cover;border-radius:50%';
+    b.appendChild(img);
+    b.style.cssText='border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;padding:3px';
+    b.onclick=()=>{
+      ME.emo=x;
+      [...e.children].forEach(c=>c.style.borderColor='transparent');
+      b.style.borderColor='#d9a23a';
+    };
+    e.appendChild(b);
+  });
+  e.children[0].click();
+}
 function readMe(){const n=(($('nm')&&$('nm').value)||'').replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,14);ME.name=n||'Player'}
 function setPlayers(){const used=[];[0,1,2,3].forEach(p=>{const h=p==0?ME:NET.H[p];if(h){NM[p]=h.name;AV[p]=h.emo;used.push(h.name)}else{let x;do{x=BN[Math.floor(Math.random()*BN.length)]}while(used.includes(x));used.push(x);NM[p]=x;AV[p]=EMO[Math.floor(Math.random()*EMO.length)]}})}
 function remote(k,p){return new Promise(res=>{NET.res[p]=res;G.ask={p,k};net()})}
@@ -228,10 +267,10 @@ function show(d){const s=NET.seat;if(s==null)return;const sw=s%2==1,sp=t=>sw?t.r
 async function mkRoom(){const room=await claude.use('room');
  if(!room){$('ov').querySelector('.box').insertAdjacentHTML('beforeend','<p>الغرف غير متاحة هنا. افتح الرابط المنشور على claude.ai.</p>');return}
  const code=String(1000+Math.floor(Math.random()*9000));NET.g=await room.join('baloot'+code);NET.role='host';NET.code=code;NET.toks={};
- NET.g.on('hi',m=>{const d=m.data||{};if(NET.started||!d.tok)return;let s=NET.toks[d.tok];if(!s){s=[2,1,3].find(x=>!NET.H[x]);if(!s)return;NET.toks[d.tok]=s;NET.H[s]={name:String(d.name||'').replace(/[^A-Za-z0-9 ]/g,'').slice(0,14)||'Player',emo:EMO.includes(d.emo)?d.emo:'🧑',peer:m.peer}}lobby();NET.g.emit('seat',{tok:d.tok,seat:s})});
+ NET.g.on('hi',m=>{const d=m.data||{};if(NET.started||!d.tok)return;let s=NET.toks[d.tok];if(!s){s=[2,1,3].find(x=>!NET.H[x]);if(!s)return;NET.toks[d.tok]=s;NET.H[s]={name:String(d.name||'').replace(/[^A-Za-z0-9 ]/g,'').slice(0,14)||'Player',emo:EMO.includes(d.emo)?d.emo:'avatar1.png',peer:m.peer}}lobby();NET.g.emit('seat',{tok:d.tok,seat:s})});
  NET.g.on('act',m=>{const d=m.data||{},p=d.s;if(!G.ask||G.ask.p!=p||G.ask.k!=d.k||!NET.res[p]||!NET.H[p]||NET.H[p].peer!==m.peer)return;let v;if(d.k=='card'){v=(G.h[p]||[]).find(c=>c.r==d.c.r&&c.s==d.c.s);if(!v||!legal(G.h[p],G.tr,p).includes(v))return}else v=d.b||null;const r=NET.res[p];NET.res[p]=null;G.ask=null;r(v)});
  setInterval(net,4000);lobby()}
-function lobby(){const n=Object.keys(NET.H).length;$('ov').innerHTML='<div class="box"><h2>الغرفة '+NET.code+'</h2><p>أرسل لأصدقائك رابط الموقع <b>والكود</b>، بصلاحية «يتفاعل» (حتى 3 أصدقاء).</p><div>'+[2,1,3].filter(s=>NET.H[s]).map(s=>NET.H[s].emo+' '+NET.H[s].name).join('<br>')+'</div><p>المنضمون: '+n+' — الباقي بوتات بأسماء عشوائية.</p><button class="b" id="st0">ابدأ اللعب</button></div>';$('st0').onclick=()=>{NET.started=true;NET.on=true;setPlayers();$('ov').innerHTML='';newRound()}}
+function lobby(){const n=Object.keys(NET.H).length;$('ov').innerHTML='<div class="box"><h2>الغرفة '+NET.code+'</h2><p>أرسل لأصدقائك رابط الموقع <b>والكود</b>، بصلاحية «يتفاعل» (حتى 3 أصدقاء).</p><div>'+[2,1,3].filter(s=>NET.H[s]).map(s=>'<div style="display:flex;align-items:center;gap:8px"><img src="./'+NET.H[s].emo+'" style="width:35px;height:35px;border-radius:50%;object-fit:cover">'+NET.H[s].name+'</div>').join('<br>')+'</div><p>المنضمون: '+n+' — الباقي بوتات بأسماء عشوائية.</p><button class="b" id="st0">ابدأ اللعب</button></div>';$('st0').onclick=()=>{NET.started=true;NET.on=true;setPlayers();$('ov').innerHTML='';newRound()}}
 async function joinGo(code){const room=await claude.use('room');
  if(code.length!=4){$('ce').textContent='الكود 4 أرقام.';return}
  if(!room){$('ce').textContent='الغرف غير متاحة: تأكد أنك مسجّل الدخول وأن الرابط مشارَك معك بصلاحية «يتفاعل».';return}
